@@ -1,0 +1,18 @@
+@page
+@model ChatAppRazorSignalR.Pages.Chat.CreateModel
+@{
+    ViewData["Title"] = "Создать чат";
+}
+
+<h2>Создать новый чат</h2>
+
+<form method="post">
+    <div class="form-group">
+        <label asp-for="ChatRoom.Name" class="control-label">Название чата</label>
+        <input asp-for="ChatRoom.Name" class="form-control" />
+        <span asp-validation-for="ChatRoom.Name" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-2">Создать</button>
+    <a asp-page="./Index" class="btn btn-secondary mt-2">Назад</a>
+</form>

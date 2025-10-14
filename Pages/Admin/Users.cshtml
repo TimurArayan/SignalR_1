@@ -1,0 +1,42 @@
+@page
+@model ChatAppRazorSignalR.Pages.Admin.UsersModel
+@{
+    ViewData["Title"] = "Пользователи";
+}
+
+<h2>Список пользователей</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Email</th>
+            <th>Имя</th>
+            <th>Роли</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var (user, roles) in Model.Users)
+        {
+            <tr>
+                <td>@user.Email</td>
+                <td>@user.UserName</td>
+                <td>@string.Join(", ", roles)</td>
+                <td>
+                    <form method="post" asp-page-handler="MakeModerator" style="display:inline">
+                        <input type="hidden" name="userId" value="@user.Id" />
+                        <button class="btn btn-sm btn-success">Сделать модератором</button>
+                    </form>
+                    <form method="post" asp-page-handler="RemoveModerator" style="display:inline">
+                        <input type="hidden" name="userId" value="@user.Id" />
+                        <button class="btn btn-sm btn-warning">Удалить из модераторов</button>
+                    </form>
+                    <form method="post" asp-page-handler="DeleteUser" style="display:inline">
+                        <input type="hidden" name="userId" value="@user.Id" />
+                        <button class="btn btn-sm btn-danger">Удалить</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

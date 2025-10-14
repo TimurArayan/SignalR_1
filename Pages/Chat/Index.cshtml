@@ -1,0 +1,25 @@
+@page
+@model ChatAppRazorSignalR.Pages.Chat.IndexModel
+@{
+    ViewData["Title"] = "Выбор чата";
+}
+
+<h2>Войти в чат</h2>
+
+<form method="post">
+    <div class="mb-3">
+        <label for="roomName" class="form-label">Название комнаты</label>
+        <input type="text" id="roomName" name="RoomName" class="form-control" required />
+    </div>
+    <button type="submit" class="btn btn-primary">Войти</button>
+</form>
+<a asp-page="/Menu" class="btn btn-secondary mt-3">Назад</a>
+
+@if (Model.ErrorMessage != null)
+{
+    <div class="alert alert-danger mt-3">@Model.ErrorMessage</div>
+}
+@if (Model.SuccessMessage != null)
+{
+    <div class="alert alert-success mt-3">@Model.SuccessMessage</div>
+}

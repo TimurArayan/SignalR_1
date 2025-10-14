@@ -1,0 +1,42 @@
+@page "{roomId:int}"
+@model ChatAppRazorSignalR.Pages.Chat.RoomModel
+@using System.Security.Claims
+@{
+    ViewData["Title"] = "Комната чата";
+    ViewBag.RoomName = Model.RoomName;
+    ViewBag.RoomId = Model.RoomId;
+    var currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+    var isAdmin = User.IsInRole("Admin");
+    var isModerator = User.IsInRole("Moderator");
+}
+
+<div class="container mt-4">
+    <h3 class="text-center">Комната: @Model.RoomName</h3>
+
+    <ul id="messagesList" class="border rounded p-3 mb-3 list-unstyled"
+        style="height: 400px; overflow-y: auto; background: #fafafa;">
+
+        @foreach (var message in Model.Messages)
+        {
+            bool canDelete = isAdmin || (isModerator && message.ChatRoom?.CreatedByUserId == currentUserId);
+            <li id="msg-@message.Id" class="mb-2">
+                <strong>@message.UserName:</strong> @message.Text
+                @if (canDelete)
+                {
+                    <button class="btn btn-sm btn-danger ms-2"
+                            onclick="deleteMessage(@message.Id)">
+                        Удалить
+                    </button>
+                }
+            </li>
+        }
+    </ul>
+
+    <form id="sendForm" class="d-flex gap-2">
+        <input type="text" id="messageInput" class="form-control" placeholder="Введите сообщение..." autocomplete="off" />
+        <button type="submit" class="btn btn-primary">Отправить</button>
+    </form>
+</div>
+
+@section Scripts {
+}

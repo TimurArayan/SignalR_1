@@ -1,0 +1,45 @@
+﻿@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Регистрация";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg mx-auto" style="max-width: 420px; border-radius: 1rem;">
+        <div class="card-body p-4">
+            <h3 class="text-center mb-4 fw-bold text-primary">Создать аккаунт</h3>
+
+            <form method="post">
+                <div class="form-floating mb-3">
+                    <input asp-for="Input.Email" class="form-control" placeholder="name@example.com" autocomplete="username" />
+                    <label asp-for="Input.Email">Email</label>
+                    <span asp-validation-for="Input.Email" class="text-danger small"></span>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="Input.Password" type="password" class="form-control" placeholder="Пароль" autocomplete="new-password" />
+                    <label asp-for="Input.Password">Пароль</label>
+                    <span asp-validation-for="Input.Password" class="text-danger small"></span>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="Input.ConfirmPassword" type="password" class="form-control" placeholder="Подтверждение" autocomplete="new-password" />
+                    <label asp-for="Input.ConfirmPassword">Подтверждение пароля</label>
+                    <span asp-validation-for="Input.ConfirmPassword" class="text-danger small"></span>
+                </div>
+
+                <div asp-validation-summary="All" class="text-danger small mb-3"></div>
+
+                <button type="submit" class="btn btn-success w-100 py-2 fw-semibold">Создать аккаунт</button>
+
+                <div class="text-center mt-3">
+                    <small>Уже есть аккаунт? <a asp-page="./Login">Войти</a></small>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
