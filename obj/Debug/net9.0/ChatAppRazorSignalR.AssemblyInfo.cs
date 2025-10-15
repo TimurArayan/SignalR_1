@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ChatAppRazorSignalR")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1665934a31f5570d0c0e033240b86f9c7ebee7e7")]
 [assembly: System.Reflection.AssemblyProductAttribute("ChatAppRazorSignalR")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ChatAppRazorSignalR")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

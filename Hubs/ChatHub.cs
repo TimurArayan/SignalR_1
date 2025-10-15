@@ -15,9 +15,16 @@ namespace ChatAppRazorSignalR.Hubs
             _context = context;
         }
 
-        public async Task JoinRoom(string roomName)
+        public async Task JoinRoom(string roomName, string userName)
         {
             await Groups.AddToGroupAsync(Context.ConnectionId, roomName);
+            await Clients.Group(roomName).SendAsync("SystemMessage", $"Пользователь {userName} вошёл в комнату");
+        }
+
+        public async Task LeaveRoom(string roomName, string userName)
+        {
+            await Groups.RemoveFromGroupAsync(Context.ConnectionId, roomName);
+            await Clients.Group(roomName).SendAsync("SystemMessage", $"Пользователь {userName} покинул комнату");
         }
 
         public async Task SendMessage(string roomName, string user, string message)
@@ -36,8 +43,15 @@ namespace ChatAppRazorSignalR.Hubs
             _context.Messages.Add(msg);
             await _context.SaveChangesAsync();
 
-            // Отправляем ID, имя, текст и creatorId комнаты
-            await Clients.Group(roomName).SendAsync("ReceiveMessage", msg.Id, user, message, room.CreatedByUserId);
+            var authorId = Context.User?.FindFirstValue(ClaimTypes.NameIdentifier);
+            var isAuthorAdmin = await _context.UserRoles
+                .Join(_context.Roles, ur => ur.RoleId, r => r.Id, (ur, r) => new { ur, r })
+                .Where(x => x.ur.UserId == authorId && x.r.Name == "Admin")
+                .AnyAsync();
+
+            string authorRole = isAuthorAdmin ? "Admin" : "User";
+
+            await Clients.Group(roomName).SendAsync("ReceiveMessage", msg.Id, user, message, room.CreatedByUserId, authorRole);
         }
 
         public async Task DeleteMessage(int messageId)
@@ -61,7 +75,18 @@ namespace ChatAppRazorSignalR.Hubs
                 .Where(x => x.ur.UserId == userId && x.r.Name == "Moderator")
                 .AnyAsync();
 
-            if (isAdmin || (isModerator && message.ChatRoom.CreatedByUserId == userId))
+            var messageUser = await _context.Users
+                .FirstOrDefaultAsync(u => u.UserName == message.UserName);
+
+            var isMessageFromAdmin = messageUser != null &&
+                                     await _context.UserRoles
+                                         .Join(_context.Roles, ur => ur.RoleId, r => r.Id, (ur, r) => new { ur, r })
+                                         .Where(x => x.ur.UserId == messageUser.Id && x.r.Name == "Admin")
+                                         .AnyAsync();
+
+            if (isAdmin ||
+                (message.UserName == Context.User?.Identity?.Name) ||
+                (isModerator && message.ChatRoom.CreatedByUserId == userId && !isMessageFromAdmin))
             {
                 _context.Messages.Remove(message);
                 await _context.SaveChangesAsync();

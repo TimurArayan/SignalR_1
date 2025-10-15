@@ -413,4 +413,5 @@ C:\Users\t\Desktop\Chatt-master\obj\Debug\net9.0\refint\ChatAppRazorSignalR.dll
 C:\Users\t\Desktop\Chatt-master\obj\Debug\net9.0\ChatAppRazorSignalR.pdb
 C:\Users\t\Desktop\Chatt-master\obj\Debug\net9.0\ChatAppRazorSignalR.genruntimeconfig.cache
 C:\Users\t\Desktop\Chatt-master\obj\Debug\net9.0\ref\ChatAppRazorSignalR.dll
-C:\Users\t\Desktop\Chatt-master\obj\Debug\net9.0\compressed\ewwoz4kn8w-okgc800tbo.gz
+C:\Users\t\Desktop\Chatt-master\obj\Debug\net9.0\ChatAppRazorSignalR.sourcelink.json
+C:\Users\t\Desktop\Chatt-master\obj\Debug\net9.0\compressed\ewwoz4kn8w-rjcwd9ecjg.gz

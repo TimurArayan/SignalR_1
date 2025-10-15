@@ -5,6 +5,7 @@
     ViewData["Title"] = "Комната чата";
     ViewBag.RoomName = Model.RoomName;
     ViewBag.RoomId = Model.RoomId;
+    var currentUserName = User.Identity?.Name;
     var currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
     var isAdmin = User.IsInRole("Admin");
     var isModerator = User.IsInRole("Moderator");
@@ -13,12 +14,21 @@
 <div class="container mt-4">
     <h3 class="text-center">Комната: @Model.RoomName</h3>
 
+    <div class="d-flex justify-content-end mb-2">
+        <button id="leaveRoomBtn" class="btn btn-warning btn-sm">Выйти из комнаты</button>
+    </div>
+
     <ul id="messagesList" class="border rounded p-3 mb-3 list-unstyled"
         style="height: 400px; overflow-y: auto; background: #fafafa;">
 
-        @foreach (var message in Model.Messages)
+        @foreach (var message in Model.Messages.OrderBy(m => m.SentAt))
         {
-            bool canDelete = isAdmin || (isModerator && message.ChatRoom?.CreatedByUserId == currentUserId);
+            var isAuthorAdmin = message.UserName.ToLower() == "admin";
+
+            bool canDelete = isAdmin ||
+                             message.UserName == currentUserName ||
+                             (isModerator && !isAuthorAdmin);
+
             <li id="msg-@message.Id" class="mb-2">
                 <strong>@message.UserName:</strong> @message.Text
                 @if (canDelete)
